@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartesia Sonic — Voice AI Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #08090c;
+            --surface: #0f1117;
+            --surface2: #161820;
+            --border: rgba(255, 255, 255, 0.07);
+            --accent: #7C6FF7;
+            --accent2: #C06EF3;
+            --accent3: #4ECDC4;
+            --text: #F0EEF8;
+            --muted: #8A87A0;
+            --gold: #F0C755;
+            --coral: #FF6B6B;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NOISE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: .4;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 4px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 111, 247, 0.18) 0%, rgba(192, 110, 243, 0.08) 50%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: .7
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 1
+            }
+        }
+
+        .hero-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(124, 111, 247, 0.15);
+            animation: ringExpand 8s ease-out infinite;
+        }
+
+        .hero-ring:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0s
+        }
+
+        .hero-ring:nth-child(3) {
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s
+        }
+
+        .hero-ring:nth-child(4) {
+            width: 800px;
+            height: 800px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 4s
+        }
+
+        @keyframes ringExpand {
+            0% {
+                opacity: .5;
+                transform: translate(-50%, -50%) scale(.8)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.3)
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(124, 111, 247, 0.12);
+            border: 1px solid rgba(124, 111, 247, 0.3);
+            border-radius: 100px;
+            padding: .4rem 1.1rem;
+            font-size: .78rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-family: 'DM Mono', monospace;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp .8s ease both;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent3);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 9vw, 6.5rem);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -.03em;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp .8s .1s ease both;
+        }
+
+        .hero h1 span.grad {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--muted);
+            max-width: 600px;
+            margin: 1.5rem auto 2.5rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp .8s .2s ease both;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp .8s .3s ease both;
+        }
+
+        .stat-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            min-width: 110px;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -.02em;
+            background: linear-gradient(135deg, var(--gold), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: .72rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-top: .2rem
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            color: var(--muted);
+            font-size: .75rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            animation: fadeUp .8s .6s ease both;
+            z-index: 1;
+        }
+
+        .scroll-arrow {
+            width: 20px;
+            height: 30px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 5px;
+        }
+
+        .scroll-arrow::after {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: scrollBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 1
+            }
+
+            50% {
+                transform: translateY(10px);
+                opacity: .3
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 5rem 1.5rem;
+            position: relative;
+            z-index: 1
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent)
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -.02em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            max-width: 560px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            margin-bottom: 3rem
+        }
+
+        /* ─── WHAT IS IT ─── */
+        .what-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem
+        }
+
+        @media(max-width:700px) {
+            .what-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .info-card:hover {
+            border-color: rgba(124, 111, 247, 0.35);
+            transform: translateY(-3px)
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(124, 111, 247, 0.04), transparent 60%);
+            pointer-events: none;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            background: rgba(124, 111, 247, 0.12);
+        }
+
+        .info-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: .6rem;
+        }
+
+        .info-card p {
+            color: var(--muted);
+            font-size: .92rem;
+            line-height: 1.7
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(124, 111, 247, 0.12), rgba(192, 110, 243, 0.08));
+            border: 1px solid rgba(124, 111, 247, 0.25);
+            border-radius: 20px;
+            padding: 2rem;
+            grid-column: 1/-1;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .highlight-card .badge-pill {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: var(--coral);
+            border-radius: 8px;
+            padding: .3rem .8rem;
+            font-size: .8rem;
+            font-family: 'DM Mono', monospace;
+            white-space: nowrap;
+        }
+
+        /* ─── WAVE VIZ ─── */
+        .wave-section {
+            background: var(--surface);
+            padding: 4rem 1.5rem;
+            position: relative;
+            z-index: 1;
+            overflow: hidden
+        }
+
+        .wave-canvas {
+            width: 100%;
+            max-width: 800px;
+            height: 120px;
+            margin: 0 auto;
+            display: block
+        }
+
+        /* ─── ARCHITECTURE ─── */
+        .arch-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .arch-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .arch-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 52px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background: linear-gradient(to bottom, rgba(124, 111, 247, 0.4), rgba(78, 205, 196, 0.2));
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: .9rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(124, 111, 247, 0.3);
+        }
+
+        .step-content {
+            padding: .6rem 0 2.5rem
+        }
+
+        .step-content h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: .3rem
+        }
+
+        .step-content p {
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.6
+        }
+
+        .step-tag {
+            display: inline-block;
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid rgba(78, 205, 196, 0.25);
+            color: var(--accent3);
+            border-radius: 6px;
+            padding: .15rem .6rem;
+            font-size: .72rem;
+            font-family: 'DM Mono', monospace;
+            margin-top: .4rem;
+        }
+
+        /* ─── SPECS TABLE ─── */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .specs-table thead tr {
+            background: rgba(124, 111, 247, 0.12)
+        }
+
+        .specs-table th {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-family: 'Syne', sans-serif;
+            font-size: .8rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .specs-table td {
+            padding: .9rem 1.25rem;
+            border-top: 1px solid var(--border);
+            font-size: .92rem;
+            color: var(--muted);
+        }
+
+        .specs-table td:first-child {
+            color: var(--text);
+            font-weight: 500
+        }
+
+        .specs-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        .pill {
+            display: inline-block;
+            padding: .2rem .7rem;
+            border-radius: 100px;
+            font-size: .72rem;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .pill-green {
+            background: rgba(78, 205, 196, 0.12);
+            color: var(--accent3);
+            border: 1px solid rgba(78, 205, 196, 0.25)
+        }
+
+        .pill-purple {
+            background: rgba(124, 111, 247, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(124, 111, 247, 0.25)
+        }
+
+        .pill-gold {
+            background: rgba(240, 199, 85, 0.12);
+            color: var(--gold);
+            border: 1px solid rgba(240, 199, 85, 0.25)
+        }
+
+        /* ─── PRICING ─── */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem
+        }
+
+        .price-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            transition: transform .3s, border-color .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card:hover {
+            transform: translateY(-4px)
+        }
+
+        .price-card.featured {
+            border-color: rgba(124, 111, 247, 0.4);
+            background: linear-gradient(145deg, rgba(124, 111, 247, 0.1), rgba(192, 110, 243, 0.06));
+        }
+
+        .price-card.featured::after {
+            content: 'POPULAR';
+            position: absolute;
+            top: 16px;
+            right: -20px;
+            background: var(--accent);
+            color: #fff;
+            font-size: .6rem;
+            letter-spacing: .1em;
+            padding: .3rem 2rem;
+            transform: rotate(45deg);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .plan-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--muted);
+            margin-bottom: .5rem
+        }
+
+        .plan-price {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            background: linear-gradient(135deg, var(--text), var(--muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .plan-price span {
+            font-size: .9rem;
+            font-weight: 400;
+            color: var(--muted);
+            -webkit-text-fill-color: var(--muted)
+        }
+
+        .plan-chars {
+            color: var(--muted);
+            font-size: .82rem;
+            margin: .5rem 0 1rem;
+            font-family: 'DM Mono', monospace
+        }
+
+        .plan-detail {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        /* ─── COMPARISON ─── */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem
+        }
+
+        @media(max-width:600px) {
+            .compare-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .compare-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .compare-card.winner {
+            border-color: rgba(124, 111, 247, 0.35);
+            background: rgba(124, 111, 247, 0.05)
+        }
+
+        .compare-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .compare-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: .88rem;
+        }
+
+        .compare-row:last-child {
+            border-bottom: none
+        }
+
+        .compare-row span:first-child {
+            color: var(--muted)
+        }
+
+        .compare-row span:last-child {
+            font-weight: 500;
+            text-align: right
+        }
+
+        .tick {
+            color: var(--accent3)
+        }
+
+        .cross {
+            color: var(--coral)
+        }
+
+        /* ─── CODE BLOCK ─── */
+        .code-block {
+            background: #0c0e14;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .75rem 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-header span {
+            font-family: 'DM Mono', monospace;
+            font-size: .75rem;
+            color: var(--muted)
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px
+        }
+
+        .code-dots i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .code-dots i:nth-child(1) {
+            background: #FF5F57
+        }
+
+        .code-dots i:nth-child(2) {
+            background: #FEBC2E
+        }
+
+        .code-dots i:nth-child(3) {
+            background: #28C840
+        }
+
+        pre {
+            padding: 1.5rem;
+            font-family: 'DM Mono', monospace;
+            font-size: .82rem;
+            line-height: 1.8;
+            color: #C9C7E8;
+            overflow-x: auto;
+        }
+
+        .kw {
+            color: #C06EF3
+        }
+
+        .fn {
+            color: #7C6FF7
+        }
+
+        .str {
+            color: #4ECDC4
+        }
+
+        .cm {
+            color: #4a4870
+        }
+
+        .var {
+            color: #F0C755
+        }
+
+        .num {
+            color: #FF6B6B
+        }
+
+        /* ─── USE CASES ─── */
+        .usecase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem
+        }
+
+        .usecase-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s, border-color .3s;
+            cursor: default;
+        }
+
+        .usecase-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124, 111, 247, 0.3)
+        }
+
+        .usecase-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s ease;
+        }
+
+        .usecase-card:hover::after {
+            transform: scaleX(1)
+        }
+
+        .usecase-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.04);
+            line-height: 1;
+            margin-bottom: .5rem;
+            letter-spacing: -.04em;
+        }
+
+        .usecase-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: .5rem
+        }
+
+        .usecase-card p {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.65
+        }
+
+        /* ─── STRATEGY ─── */
+        .strategy-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 680px
+        }
+
+        .phase {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .phase-badge {
+            background: rgba(124, 111, 247, 0.1);
+            border: 1px solid rgba(124, 111, 247, 0.25);
+            border-radius: 10px;
+            padding: .5rem .75rem;
+            text-align: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        .phase-body h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: .3rem
+        }
+
+        .phase-body p {
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer .brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: .5rem;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            font-size: .85rem;
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent)
+        }
+
+        /* ─── DIVIDER ─── */
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ─── MOBILE OVERRIDES ─── */
+        @media(max-width:500px) {
+            .hero h1 {
+                font-size: 2.8rem
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .phase {
+                grid-template-columns: 1fr
+            }
+
+            .phase-badge {
+                width: fit-content
+            }
+
+            pre {
+                font-size: .75rem
+            }
+
+            .specs-table th,
+            .specs-table td {
+                padding: .7rem .8rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-ring"></div>
+
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Voice AI · Real-Time TTS Engine
+        </div>
+
+        <h1>
+            Cartesia<br />
+            <span class="grad">Sonic</span>
+        </h1>
+
+        <p class="hero-sub">
+            The fastest, most natural AI text-to-speech engine ever built —
+            designed for real-time, production-grade voice interfaces.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-chip">
+                <span class="stat-num">90ms</span>
+                <span class="stat-label">Latency</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-num">API</span>
+                <span class="stat-label">Only</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-num">Multi</span>
+                <span class="stat-label">Language</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-num">$0</span>
+                <span class="stat-label">To Start</span>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <span>Explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ WAVE ANIMATION ═══════════════ -->
+    <div class="wave-section">
+        <canvas class="wave-canvas" id="waveCanvas"></canvas>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ WHAT IS IT ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">What is Sonic</div>
+            <h2 class="section-title">Voice generation,<br />reinvented.</h2>
+            <p class="section-desc">Cartesia Sonic is an AI-powered Text-to-Speech engine that converts LLM text output
+                into natural, human-like audio in real time. It's not a reasoning system — it's the voice layer.</p>
+
+            <div class="what-grid">
+                <div class="info-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Ultra-Low Latency</h3>
+                    <p>Time-to-first-audio of ~40–90ms. Users hear the response almost the instant the LLM finishes — no
+                        noticeable gap between text and speech.</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🎭</div>
+                    <h3>Emotion & Tone Control</h3>
+                    <p>Control speaking speed, emotional register, and intonation. Suitable for warm support agents,
+                        calm assistants, or energetic voice UIs.</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🌍</div>
+                    <h3>Multilingual Support</h3>
+                    <p>Supports multiple languages via the <code
+                            style="color:var(--accent3);font-family:'DM Mono',monospace;font-size:.82rem">sonic-multilingual</code>
+                        model, including Hindi and other major languages.</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon">🎙️</div>
+                    <h3>Voice Cloning</h3>
+                    <p>Clone any voice from a short audio sample. Create a branded voice identity for your product —
+                        consistent across every interaction.</p>
+                </div>
+                <div class="highlight-card">
+                    <div style="flex:1">
+                        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.5rem">
+                            Important Distinction</h3>
+                        <p style="color:var(--muted);font-size:.92rem">Cartesia Sonic is a <strong
+                                style="color:var(--text)">voice generation layer</strong>, not a reasoning system. It
+                            does not understand your users. It converts text to speech. Plug it in after your LLM — it
+                            speaks what your AI decides to say.</p>
+                    </div>
+                    <span class="badge-pill">Voice Only · Not LLM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ ARCHITECTURE ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">System Architecture</div>
+            <h2 class="section-title">How it fits<br />into your stack.</h2>
+            <p class="section-desc">For a custom support project with Next.js + Python, the recommended flow is to call
+                Cartesia from your Python backend — not from the browser directly.</p>
+
+            <div class="arch-flow">
+                <div class="arch-step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>User sends message</h4>
+                        <p>Customer types a support query in your Next.js frontend.</p>
+                        <span class="step-tag">Next.js FE</span>
+                    </div>
+                </div>
+                <div class="arch-step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Python BE receives request</h4>
+                        <p>FastAPI or Flask endpoint receives the message and prepares the LLM call.</p>
+                        <span class="step-tag">FastAPI / Flask</span>
+                    </div>
+                </div>
+                <div class="arch-step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>LLM generates a text response</h4>
+                        <p>Your AI model (Claude, GPT, Gemini) processes the query and returns a text reply to the
+                            backend.</p>
+                        <span class="step-tag">LLM API</span>
+                    </div>
+                </div>
+                <div class="arch-step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>Backend calls Cartesia Sonic</h4>
+                        <p>Python BE sends the LLM text to Cartesia API. Audio streams back within ~90ms.</p>
+                        <span class="step-tag">Cartesia API</span>
+                    </div>
+                </div>
+                <div class="arch-step">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h4>Frontend plays audio</h4>
+                        <p>Next.js receives the audio blob + LLM text in one response. Displays text in chat UI, plays
+                            audio instantly.</p>
+                        <span class="step-tag">Browser Audio API</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ CODE ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">Integration Code</div>
+            <h2 class="section-title">Ship in minutes,<br />not days.</h2>
+            <p class="section-desc">The full backend endpoint — LLM call, Cartesia TTS, streamed audio response — in
+                under 20 lines of Python.</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><i></i><i></i><i></i></div>
+                    <span>backend / main.py</span>
+                </div>
+                <pre><span class="kw">from</span> <span class="fn">cartesia</span> <span class="kw">import</span> Cartesia
+<span class="kw">from</span> <span class="fn">fastapi</span> <span class="kw">import</span> FastAPI
+<span class="kw">from</span> <span class="fn">fastapi.responses</span> <span class="kw">import</span> StreamingResponse
+
+app = <span class="fn">FastAPI</span>()
+cartesia = <span class="fn">Cartesia</span>(api_key=<span class="str">"your_cartesia_api_key"</span>)
+
+<span class="cm"># LLM → Voice in one endpoint</span>
+<span class="fn">@app.post</span>(<span class="str">"/chat"</span>)
+<span class="kw">async def</span> <span class="fn">chat_with_voice</span>(body: <span class="var">dict</span>):
+    llm_text = <span class="fn">call_your_llm</span>(body[<span class="str">"message"</span>])
+
+    <span class="kw">def</span> <span class="fn">audio_stream</span>():
+        <span class="kw">for</span> chunk <span class="kw">in</span> cartesia.tts.<span class="fn">sse</span>(
+            model_id=<span class="str">"sonic-english"</span>,
+            transcript=llm_text,
+            voice={<span class="str">"mode"</span>: <span class="str">"id"</span>, <span class="str">"id"</span>: <span class="str">"a0e99841-438c-4a64-b679-ae501e7d6091"</span>},
+            output_format={<span class="str">"container"</span>: <span class="str">"mp3"</span>, <span class="str">"sample_rate"</span>: <span class="num">44100</span>},
+            stream=<span class="kw">True</span>
+        ):
+            <span class="kw">yield</span> chunk.audio
+
+    <span class="kw">return</span> <span class="fn">StreamingResponse</span>(
+        <span class="fn">audio_stream</span>(),
+        media_type=<span class="str">"audio/mpeg"</span>,
+        headers={<span class="str">"X-LLM-Text"</span>: llm_text}
+    )</pre>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dots"><i></i><i></i><i></i></div>
+                    <span>frontend / chat.tsx</span>
+                </div>
+                <pre><span class="cm">// Receive text + audio in one request</span>
+<span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"/api/chat"</span>, {
+  method: <span class="str">"POST"</span>,
+  body: <span class="fn">JSON.stringify</span>({ message: userInput })
+});
+
+<span class="kw">const</span> text = res.headers.<span class="fn">get</span>(<span class="str">"X-LLM-Text"</span>);  <span class="cm">// display in UI</span>
+<span class="kw">const</span> blob = <span class="kw">await</span> res.<span class="fn">blob</span>();
+<span class="kw">const</span> audio = <span class="kw">new</span> <span class="fn">Audio</span>(URL.<span class="fn">createObjectURL</span>(blob));
+audio.<span class="fn">play</span>();  <span class="cm">// speaks instantly</span></pre>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ SPECS ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">Technical Specs</div>
+            <h2 class="section-title">Everything you need<br />to know.</h2>
+            <p class="section-desc">Full capability breakdown for engineering and product teams evaluating Sonic for
+                production.</p>
+
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Detail</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Time to first audio</td>
+                        <td>~40–90ms</td>
+                        <td><span class="pill pill-green">Best in class</span></td>
+                    </tr>
+                    <tr>
+                        <td>Streaming</td>
+                        <td>Real-time via WebSocket &amp; SSE</td>
+                        <td><span class="pill pill-green">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Voice cloning</td>
+                        <td>From short audio clip</td>
+                        <td><span class="pill pill-green">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Emotion control</td>
+                        <td>Speed, tone, intonation</td>
+                        <td><span class="pill pill-green">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>English model</td>
+                        <td>sonic-english</td>
+                        <td><span class="pill pill-purple">Fastest</span></td>
+                    </tr>
+                    <tr>
+                        <td>Multilingual model</td>
+                        <td>sonic-multilingual</td>
+                        <td><span class="pill pill-purple">Incl. Hindi</span></td>
+                    </tr>
+                    <tr>
+                        <td>Output formats</td>
+                        <td>MP3, WAV, PCM (raw)</td>
+                        <td><span class="pill pill-green">Flexible</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sample rates</td>
+                        <td>16kHz, 22kHz, 44.1kHz</td>
+                        <td><span class="pill pill-green">All supported</span></td>
+                    </tr>
+                    <tr>
+                        <td>Local / offline</td>
+                        <td>Not available — proprietary model</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">API
+                                only</span></td>
+                    </tr>
+                    <tr>
+                        <td>Python SDK</td>
+                        <td>pip install cartesia</td>
+                        <td><span class="pill pill-gold">Official</span></td>
+                    </tr>
+                    <tr>
+                        <td>JS / TS SDK</td>
+                        <td>npm install @cartesia/cartesia-js</td>
+                        <td><span class="pill pill-gold">Official</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ COMPARISON ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">API vs Local TTS</div>
+            <h2 class="section-title">Which option<br />is right for you?</h2>
+            <p class="section-desc">For a custom support project, the Cloud API wins on every dimension that matters in
+                production. Local TTS only makes sense under strict data regulations.</p>
+
+            <div class="compare-grid">
+                <div class="compare-card winner">
+                    <div class="compare-title">
+                        <span class="pill pill-green">✓ Recommended</span>
+                        Cartesia Cloud API
+                    </div>
+                    <div class="compare-row"><span>Voice quality</span><span class="tick">Human-like ✓</span></div>
+                    <div class="compare-row"><span>Latency</span><span class="tick">~90ms ✓</span></div>
+                    <div class="compare-row"><span>Setup</span><span class="tick">5 minutes ✓</span></div>
+                    <div class="compare-row"><span>Scalability</span><span class="tick">Auto-scales ✓</span></div>
+                    <div class="compare-row"><span>Maintenance</span><span class="tick">Zero ✓</span></div>
+                    <div class="compare-row"><span>Voice cloning</span><span class="tick">Built-in ✓</span></div>
+                    <div class="compare-row"><span>Emotion control</span><span class="tick">Yes ✓</span></div>
+                    <div class="compare-row"><span>Offline</span><span class="cross">No ✗</span></div>
+                </div>
+                <div class="compare-card">
+                    <div class="compare-title">
+                        <span class="pill"
+                            style="background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--muted)">Local
+                            TTS</span>
+                    </div>
+                    <div class="compare-row"><span>Voice quality</span><span style="color:var(--muted)">Moderate</span>
+                    </div>
+                    <div class="compare-row"><span>Latency</span><span style="color:var(--muted)">Higher</span></div>
+                    <div class="compare-row"><span>Setup</span><span style="color:var(--muted)">GPU + Docker</span>
+                    </div>
+                    <div class="compare-row"><span>Scalability</span><span style="color:var(--muted)">Manual</span>
+                    </div>
+                    <div class="compare-row"><span>Maintenance</span><span style="color:var(--muted)">High</span></div>
+                    <div class="compare-row"><span>Voice cloning</span><span style="color:var(--muted)">Complex
+                            setup</span></div>
+                    <div class="compare-row"><span>Emotion control</span><span style="color:var(--muted)">Limited</span>
+                    </div>
+                    <div class="compare-row"><span>Offline</span><span class="tick">Yes ✓</span></div>
+                </div>
+            </div>
+
+            <div
+                style="margin-top:1.5rem;background:rgba(78,205,196,0.06);border:1px solid rgba(78,205,196,0.2);border-radius:16px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap">
+                <span style="font-size:1.4rem">💡</span>
+                <p style="color:var(--muted);font-size:.92rem;flex:1"><strong style="color:var(--text)">Use Local TTS
+                        only if</strong> you are in a regulated industry where LLM text cannot leave your infrastructure
+                    (HIPAA, GDPR with no third-party processors), or if you expect extremely high volume where infra
+                    cost beats per-character pricing.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ PRICING ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title">Start free,<br />scale as you grow.</h2>
+            <p class="section-desc">Usage-based pricing at roughly $10–$46 per million characters. A typical support bot
+                at 50 conversations/day sits comfortably on the Pro plan.</p>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div class="plan-name">Free</div>
+                    <div class="plan-price">$0<span>/mo</span></div>
+                    <div class="plan-chars">~10K–20K chars</div>
+                    <div class="plan-detail">Evaluation and prototyping. No card required.</div>
+                </div>
+                <div class="price-card featured">
+                    <div class="plan-name">Pro</div>
+                    <div class="plan-price">$5<span>/mo</span></div>
+                    <div class="plan-chars">100K chars</div>
+                    <div class="plan-detail">Perfect for launching your support product.</div>
+                </div>
+                <div class="price-card">
+                    <div class="plan-name">Startup</div>
+                    <div class="plan-price">$49<span>/mo</span></div>
+                    <div class="plan-chars">1.25M chars</div>
+                    <div class="plan-detail">Growing team, scaling usage.</div>
+                </div>
+                <div class="price-card">
+                    <div class="plan-name">Scale</div>
+                    <div class="plan-price">$299<span>/mo</span></div>
+                    <div class="plan-chars">8M chars</div>
+                    <div class="plan-detail">High-volume production workloads.</div>
+                </div>
+                <div class="price-card">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price" style="-webkit-text-fill-color:var(--muted)">Custom</div>
+                    <div class="plan-chars">Unlimited</div>
+                    <div class="plan-detail">Custom pricing, SLAs, and dedicated support.</div>
+                </div>
+            </div>
+
+            <div
+                style="margin-top:2rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+                <div class="section-label" style="margin-bottom:.75rem">Example estimate</div>
+                <p style="color:var(--muted);font-size:.92rem">50 conversations/day × 200 chars/response = <strong
+                        style="color:var(--text)">300K chars/month</strong> → estimated <strong
+                        style="color:var(--gold)">$10–15/month</strong> on usage-based pricing.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ CAN I RUN LOCALLY? ═══════════════ -->
+    <section id="local">
+        <div class="container">
+            <div class="section-label">Local Deployment</div>
+            <h2 class="section-title">Can I run Cartesia<br />Sonic locally?</h2>
+            <p class="section-desc">Short answer: <strong style="color:var(--coral)">No.</strong> Cartesia Sonic is a
+                proprietary, closed-source model. Here's the full breakdown — and what your alternatives are.</p>
+
+            <!-- Hard No Banner -->
+            <div
+                style="background:rgba(255,107,107,0.07);border:1px solid rgba(255,107,107,0.25);border-radius:20px;padding:2rem;margin-bottom:2rem;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap">
+                <div style="font-size:2.5rem;flex-shrink:0">🚫</div>
+                <div>
+                    <div
+                        style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.5rem;color:var(--coral)">
+                        Not possible — by design</div>
+                    <p style="color:var(--muted);font-size:.92rem;line-height:1.75">Cartesia Sonic's model weights are
+                        <strong style="color:var(--text)">not publicly available</strong>. The model runs entirely on
+                        Cartesia's proprietary GPU infrastructure. There is no Docker image, no downloadable binary, and
+                        no self-hosted option. All access is via their cloud API.</p>
+                </div>
+            </div>
+
+            <!-- Reasons Table -->
+            <table class="specs-table" style="margin-bottom:2rem">
+                <thead>
+                    <tr>
+                        <th>Reason it can't run locally</th>
+                        <th>Detail</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Proprietary model weights</td>
+                        <td>Closed-source — weights never released publicly</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">Blocker</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>High-performance GPU required</td>
+                        <td>Requires specialised inference hardware Cartesia manages</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">Blocker</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>No Docker / self-hosted image</td>
+                        <td>No container, no binary, no on-premise package offered</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">Blocker</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Enterprise plan does not include self-hosting</td>
+                        <td>Even enterprise customers use the cloud API</td>
+                        <td><span class="pill pill-gold">Confirmed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Alternatives heading -->
+            <div class="section-label" style="margin-bottom:1rem">Open-source alternatives if you need local</div>
+            <table class="specs-table" style="margin-bottom:2.5rem">
+                <thead>
+                    <tr>
+                        <th>Alternative</th>
+                        <th>Voice Quality</th>
+                        <th>Latency</th>
+                        <th>Languages</th>
+                        <th>Licence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Piper TTS</td>
+                        <td><span class="pill pill-gold">Good</span></td>
+                        <td>Fast on CPU</td>
+                        <td>40+</td>
+                        <td><span class="pill pill-green">MIT</span></td>
+                    </tr>
+                    <tr>
+                        <td>Coqui TTS</td>
+                        <td><span class="pill pill-gold">Good</span></td>
+                        <td>Medium</td>
+                        <td>20+</td>
+                        <td><span class="pill pill-green">MPL 2.0</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bark (Suno)</td>
+                        <td><span class="pill pill-purple">Very Good</span></td>
+                        <td>Slow (GPU needed)</td>
+                        <td>Multi</td>
+                        <td><span class="pill pill-green">MIT</span></td>
+                    </tr>
+                    <tr>
+                        <td>gTTS (Google)</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--border)">Basic</span>
+                        </td>
+                        <td>Fast (API-based)</td>
+                        <td>100+</td>
+                        <td><span class="pill pill-gold">Free Tier</span></td>
+                    </tr>
+                    <tr>
+                        <td>Cartesia Sonic</td>
+                        <td><span class="pill pill-green">Best in class</span></td>
+                        <td>~90ms cloud</td>
+                        <td>Multi</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">API
+                                only</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Verdict -->
+            <div
+                style="background:linear-gradient(135deg,rgba(78,205,196,0.08),rgba(124,111,247,0.06));border:1px solid rgba(78,205,196,0.2);border-radius:20px;padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap">
+                <div style="font-size:2rem;flex-shrink:0">💡</div>
+                <div>
+                    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem">
+                        Recommended approach for your project</div>
+                    <p style="color:var(--muted);font-size:.92rem;line-height:1.75">Use <strong
+                            style="color:var(--accent3)">Cartesia Cloud API as primary</strong> + <strong
+                            style="color:var(--text)">Piper TTS as local fallback</strong>. This gives you
+                        production-grade quality, ~90ms latency in the happy path, and a zero-cost safety net if the API
+                        is unreachable. Most support products will never need the fallback — but it's good engineering
+                        to have one.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ DETAILED COST ESTIMATOR ═══════════════ -->
+    <section id="costs">
+        <div class="container">
+            <div class="section-label">Detailed Cost Breakdown</div>
+            <h2 class="section-title">Exactly what will<br />you pay per month?</h2>
+            <p class="section-desc">Character-level pricing with real-world scenarios for your custom support project.
+                Drag the slider to model your usage.</p>
+
+            <!-- Interactive Estimator -->
+            <div
+                style="background:var(--surface);border:1px solid rgba(124,111,247,0.25);border-radius:24px;padding:2rem;margin-bottom:2.5rem">
+                <div
+                    style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem">
+                    Live cost estimator</div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+                    <div>
+                        <label
+                            style="font-size:.8rem;color:var(--muted);display:block;margin-bottom:.5rem">Conversations
+                            per day</label>
+                        <input type="range" id="convSlider" min="10" max="1000" value="50"
+                            style="width:100%;accent-color:var(--accent)" />
+                        <div
+                            style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);margin-top:.3rem">
+                            <span>10</span><span id="convVal"
+                                style="color:var(--text);font-weight:500">50</span><span>1000</span></div>
+                    </div>
+                    <div>
+                        <label style="font-size:.8rem;color:var(--muted);display:block;margin-bottom:.5rem">Avg chars
+                            per response</label>
+                        <input type="range" id="charSlider" min="50" max="800" value="200"
+                            style="width:100%;accent-color:var(--accent2)" />
+                        <div
+                            style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);margin-top:.3rem">
+                            <span>50</span><span id="charVal"
+                                style="color:var(--text);font-weight:500">200</span><span>800</span></div>
+                    </div>
+                </div>
+
+                <div
+                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem">
+                    <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:1.2rem;text-align:center">
+                        <div
+                            style="font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem">
+                            Daily chars</div>
+                        <div id="dailyChars"
+                            style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            10,000</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.04);border-radius:14px;padding:1.2rem;text-align:center">
+                        <div
+                            style="font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem">
+                            Monthly chars</div>
+                        <div id="monthlyChars"
+                            style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            300,000</div>
+                    </div>
+                    <div
+                        style="background:rgba(240,199,85,0.08);border:1px solid rgba(240,199,85,0.2);border-radius:14px;padding:1.2rem;text-align:center">
+                        <div
+                            style="font-family:'DM Mono',monospace;font-size:.68rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem">
+                            Est. monthly cost</div>
+                        <div id="monthlyCost"
+                            style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--gold)">
+                            $3–14</div>
+                    </div>
+                    <div
+                        style="background:rgba(78,205,196,0.06);border:1px solid rgba(78,205,196,0.2);border-radius:14px;padding:1.2rem;text-align:center">
+                        <div
+                            style="font-family:'DM Mono',monospace;font-size:.68rem;color:var(--accent3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem">
+                            Suggested plan</div>
+                        <div id="suggestedPlan"
+                            style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent3)">
+                            Pro $5/mo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario Table -->
+            <div class="section-label" style="margin-bottom:1rem">Real-world scenario breakdown</div>
+            <table class="specs-table" style="margin-bottom:2rem">
+                <thead>
+                    <tr>
+                        <th>Scenario</th>
+                        <th>Convos/day</th>
+                        <th>Chars/response</th>
+                        <th>Monthly chars</th>
+                        <th>Est. cost/mo</th>
+                        <th>Best plan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MVP / prototype</td>
+                        <td>10</td>
+                        <td>150</td>
+                        <td>45,000</td>
+                        <td><span class="pill pill-green">$0</span></td>
+                        <td><span class="pill pill-green">Free</span></td>
+                    </tr>
+                    <tr>
+                        <td>Small support team</td>
+                        <td>50</td>
+                        <td>200</td>
+                        <td>300,000</td>
+                        <td><span class="pill pill-gold">$3–14</span></td>
+                        <td><span class="pill pill-purple">Pro $5/mo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Growing product</td>
+                        <td>200</td>
+                        <td>250</td>
+                        <td>1,500,000</td>
+                        <td><span class="pill pill-gold">$15–69</span></td>
+                        <td><span class="pill pill-purple">Startup $49/mo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mid-size SaaS</td>
+                        <td>500</td>
+                        <td>300</td>
+                        <td>4,500,000</td>
+                        <td><span class="pill pill-gold">$46–207</span></td>
+                        <td><span class="pill pill-purple">Scale $299/mo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Enterprise / high-volume</td>
+                        <td>2,000</td>
+                        <td>400</td>
+                        <td>24,000,000</td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">Custom</span>
+                        </td>
+                        <td><span class="pill"
+                                style="background:rgba(255,107,107,0.1);color:var(--coral);border:1px solid rgba(255,107,107,0.25)">Enterprise</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Cost factors -->
+            <div class="section-label" style="margin-bottom:1rem">What drives your cost up</div>
+            <div
+                style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2rem">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+                    <div style="font-size:1.5rem;margin-bottom:.75rem">📡</div>
+                    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.4rem">
+                        Streaming responses</div>
+                    <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Streaming generates audio in chunks —
+                        each chunk is billed. Longer responses + streaming = more total characters processed.</p>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+                    <div style="font-size:1.5rem;margin-bottom:.75rem">📝</div>
+                    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.4rem">
+                        Response length</div>
+                    <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Every character in the LLM response
+                        is billed. Verbose LLM outputs = higher TTS cost. Prompt engineering to keep answers concise
+                        helps.</p>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+                    <div style="font-size:1.5rem;margin-bottom:.75rem">🎙️</div>
+                    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.4rem">
+                        Voice cloning</div>
+                    <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Custom cloned voices may carry an
+                        additional per-character or per-request premium on higher plans.</p>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+                    <div style="font-size:1.5rem;margin-bottom:.75rem">🌍</div>
+                    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.4rem">
+                        Multilingual model</div>
+                    <p style="color:var(--muted);font-size:.85rem;line-height:1.6">sonic-multilingual may be priced
+                        slightly higher than sonic-english. Check current pricing at cartesia.ai for the latest rates.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cost optimisation tips -->
+            <div
+                style="background:rgba(124,111,247,0.06);border:1px solid rgba(124,111,247,0.2);border-radius:20px;padding:2rem">
+                <div
+                    style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem">
+                    <span
+                        style="background:rgba(124,111,247,0.15);border-radius:8px;padding:.3rem .6rem;font-size:.8rem;color:var(--accent)">Cost
+                        Tips</span>
+                    How to keep costs low
+                </div>
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Tip</th>
+                            <th>Expected saving</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Prompt LLM to keep responses under 300 chars for simple queries</td>
+                            <td><span class="pill pill-green">30–50% reduction</span></td>
+                        </tr>
+                        <tr>
+                            <td>Cache TTS audio for repeated responses (e.g. "I'll connect you to an agent")</td>
+                            <td><span class="pill pill-green">Up to 20% reduction</span></td>
+                        </tr>
+                        <tr>
+                            <td>Use sonic-english (not multilingual) for English-only deployments</td>
+                            <td><span class="pill pill-gold">Marginal</span></td>
+                        </tr>
+                        <tr>
+                            <td>Start on Free tier, upgrade only when usage exceeds included chars</td>
+                            <td><span class="pill pill-green">Zero cost in dev</span></td>
+                        </tr>
+                        <tr>
+                            <td>Move to usage-based overage pricing vs upgrading plan prematurely</td>
+                            <td><span class="pill pill-gold">Situation dependent</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ USE CASES ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">Enterprise Use Cases</div>
+            <h2 class="section-title">Built for real<br />production scenarios.</h2>
+            <p class="section-desc">Sonic is used across industries wherever voice output needs to feel natural,
+                instant, and reliable at scale.</p>
+
+            <div class="usecase-grid">
+                <div class="usecase-card">
+                    <div class="usecase-num">01</div>
+                    <h3>Customer Support Automation</h3>
+                    <p>AI agents that answer queries, read back solutions, and handle escalations — all with natural,
+                        empathetic voice.</p>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-num">02</div>
+                    <h3>AI Voice Assistants</h3>
+                    <p>Conversational assistants embedded in products — triggered by button or wake word, responding in
+                        real time.</p>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-num">03</div>
+                    <h3>IVR Systems</h3>
+                    <p>Replace robotic phone menus with dynamic AI voices that adapt to the caller's context in real
+                        time.</p>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-num">04</div>
+                    <h3>Accessibility Tools</h3>
+                    <p>Read back content for visually impaired users with high-quality, configurable voices at any
+                        scale.</p>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-num">05</div>
+                    <h3>Real-Time Agents</h3>
+                    <p>Full voice-in, voice-out pipelines using STT → LLM → Sonic for completely hands-free AI
+                        interaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ STRATEGY ═══════════════ -->
+    <section>
+        <div class="container">
+            <div class="section-label">Adoption Strategy</div>
+            <h2 class="section-title">A phased path<br />to production.</h2>
+            <p class="section-desc">Recommended rollout for your custom support project — from evaluation to enterprise
+                scale.</p>
+
+            <div class="strategy-timeline">
+                <div class="phase">
+                    <div class="phase-badge">Phase 1</div>
+                    <div class="phase-body">
+                        <h4>Free Tier — Evaluate</h4>
+                        <p>Install the SDK, wire up your Python BE, test voice quality with real support data. Zero
+                            cost.</p>
+                    </div>
+                </div>
+                <div class="phase">
+                    <div class="phase-badge">Phase 2</div>
+                    <div class="phase-body">
+                        <h4>Pro ($5/mo) — Launch</h4>
+                        <p>Go live in production. The free tier's character limit won't sustain real users. Pro handles
+                            ~50 conversations/day comfortably.</p>
+                    </div>
+                </div>
+                <div class="phase">
+                    <div class="phase-badge">Phase 3</div>
+                    <div class="phase-body">
+                        <h4>Startup / Scale — Grow</h4>
+                        <p>Move up plans as conversation volume grows. Add voice cloning for brand identity. Consider
+                            WebSocket streaming for lowest latency.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:3rem">
+                <div class="section-label">Hybrid Architecture</div>
+                <div
+                    style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-top:1rem">
+                    <p style="color:var(--muted);font-size:.92rem;margin-bottom:1rem">For maximum reliability, combine
+                        Cartesia with a local TTS fallback:</p>
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+                        <div
+                            style="flex:1;min-width:180px;background:rgba(124,111,247,0.08);border:1px solid rgba(124,111,247,0.2);border-radius:12px;padding:1.2rem">
+                            <div
+                                style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.1em">
+                                Primary</div>
+                            <div style="font-family:'Syne',sans-serif;font-weight:700">Cartesia Sonic</div>
+                            <div style="color:var(--muted);font-size:.82rem;margin-top:.3rem">Best quality + latency
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;color:var(--muted)">→</div>
+                        <div
+                            style="flex:1;min-width:180px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.2rem">
+                            <div
+                                style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.1em">
+                                Fallback</div>
+                            <div style="font-family:'Syne',sans-serif;font-weight:700">Local TTS</div>
+                            <div style="color:var(--muted);font-size:.82rem;margin-top:.3rem">If API unreachable</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer>
+        <div class="brand">Cartesia Sonic</div>
+        <p>AI Voice Layer for Production Applications</p>
+        <div class="footer-links">
+            <a href="https://cartesia.ai/sonic">Product Page</a>
+            <a href="https://docs.cartesia.ai">Documentation</a>
+            <a href="https://play.cartesia.ai">Voice Playground</a>
+            <a href="https://github.com/cartesia-ai">GitHub</a>
+        </div>
+        <p style="margin-top:2rem;font-size:.75rem;color:rgba(255,255,255,0.2)">Summary prepared March 2026</p>
+    </footer>
+
+    <!-- ═══════════════ WAVE ANIMATION JS ═══════════════ -->
+    <script>
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        let t = 0;
+
+        function resize() {
+            canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+            canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        function drawWave() {
+            const W = canvas.offsetWidth, H = canvas.offsetHeight;
+            ctx.clearRect(0, 0, W, H);
+            const waves = [
+                { amp: 18, freq: 0.018, speed: 0.04, color: 'rgba(124,111,247,0.6)', offset: 0 },
+                { amp: 12, freq: 0.025, speed: 0.06, color: 'rgba(192,110,243,0.4)', offset: 1 },
+                { amp: 22, freq: 0.012, speed: 0.03, color: 'rgba(78,205,196,0.35)', offset: 2 },
+                { amp: 8, freq: 0.035, speed: 0.08, color: 'rgba(240,199,85,0.25)', offset: 3 },
+            ];
+            waves.forEach(w => {
+                ctx.beginPath();
+                ctx.moveTo(0, H / 2);
+                for (let x = 0; x <= W; x += 2) {
+                    const y = H / 2 + Math.sin(x * w.freq + t * w.speed + w.offset) * w.amp
+                        + Math.sin(x * w.freq * 2.1 + t * w.speed * 1.3 + w.offset) * (w.amp * 0.4);
+                    ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = w.color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+            t += 1;
+            requestAnimationFrame(drawWave);
+        }
+        drawWave();
+
+        // Cost estimator
+        const convSlider = document.getElementById('convSlider');
+        const charSlider = document.getElementById('charSlider');
+        function updateCost() {
+            const convs = parseInt(convSlider.value);
+            const chars = parseInt(charSlider.value);
+            const daily = convs * chars;
+            const monthly = daily * 30;
+            const costLow = (monthly / 1000000) * 10;
+            const costHigh = (monthly / 1000000) * 46;
+            document.getElementById('convVal').textContent = convs.toLocaleString();
+            document.getElementById('charVal').textContent = chars.toLocaleString();
+            document.getElementById('dailyChars').textContent = daily.toLocaleString();
+            document.getElementById('monthlyChars').textContent = monthly.toLocaleString();
+            const costStr = costLow < 1 ? '$0 (Free)' : `$${Math.round(costLow)}–${Math.round(costHigh)}`;
+            document.getElementById('monthlyCost').textContent = costStr;
+            let plan = 'Free';
+            if (monthly > 8000000) plan = 'Enterprise';
+            else if (monthly > 1250000) plan = 'Scale $299/mo';
+            else if (monthly > 100000) plan = 'Startup $49/mo';
+            else if (monthly > 20000) plan = 'Pro $5/mo';
+            document.getElementById('suggestedPlan').textContent = plan;
+        }
+        if (convSlider) { convSlider.addEventListener('input', updateCost); charSlider.addEventListener('input', updateCost); }
+
+        // Scroll fade-in
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.info-card, .arch-step, .price-card, .usecase-card, .phase, .compare-card, .specs-table tr').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity .5s ease, transform .5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
